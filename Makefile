@@ -22,10 +22,10 @@ thesis: class
 thesis-proposal: class
 	cd thesis-proposal && $(LATEXMK) thesis-proposal.tex
 
-# The class is maintained in upb-cn.cls at the repository root; this copies it
+# The class is maintained in upb-cn-student.cls at the repository root; this copies it
 # into every template folder, so each folder compiles on its own
 class:
-	@for dir in $(CLASS_DIRS); do cp upb-cn.cls $$dir/; done
+	@for dir in $(CLASS_DIRS); do cp upb-cn-student.cls $$dir/; done
 
 clean:
 	cd seminar && latexmk -C -bibtex report.tex review.tex

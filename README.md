@@ -15,15 +15,15 @@ student-templates-latex/
 │   ├── report.tex          # Seminar report template
 │   ├── review.tex          # Seminar peer review template
 │   ├── refs.bib            # Bibliography file
-│   └── upb-cn.cls, upb-logo.pdf
+│   └── upb-cn-student.cls, upb-logo.pdf
 ├── thesis-proposal/
 │   ├── thesis-proposal.tex # Thesis proposal template
 │   ├── refs.bib            # Bibliography file
-│   └── upb-cn.cls, upb-logo.pdf
+│   └── upb-cn-student.cls, upb-logo.pdf
 └── thesis/
     ├── thesis.tex          # Main thesis file
     ├── refs.bib            # Bibliography file
-    ├── upb-cn.cls, upb-logo.pdf
+    ├── upb-cn-student.cls, upb-logo.pdf
     ├── pretext/
     │   ├── titlepage.tex   # Title page (do not modify)
     │   ├── copyright.tex   # Copyright page (do not modify)
@@ -39,7 +39,7 @@ student-templates-latex/
         └── conclusion.tex
 ```
 
-Each template folder is self-contained: it holds its own copy of the document class (`upb-cn.cls`) and the logo (`upb-logo.pdf`). You can therefore copy or upload a single folder (e.g., to [Overleaf](https://www.overleaf.com)) and compile it on its own. Please do not modify `upb-cn.cls`.
+Each template folder is self-contained: it holds its own copy of the document class (`upb-cn-student.cls`) and the logo (`upb-logo.pdf`). You can therefore copy or upload a single folder (e.g., to [Overleaf](https://www.overleaf.com)) and compile it on its own. Please do not modify `upb-cn-student.cls`.
 
 ## How to Use the Templates
 

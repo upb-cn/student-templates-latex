@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{upb-cn}[2026/11/22 Document class for UPB-CN student templates]
+\ProvidesClass{upb-cn-student}[2026/11/22 Document class for UPB-CN student templates]
 
 % ---------------------------------------------------------------------------
 % Class options
@@ -258,8 +258,11 @@
 \RequirePackage{listings}
 \RequirePackage{upquote}
 
+% Code background, for code blocks and inline code
+\colorlet{upbcode}{gray!5}
+
 \lstset{
-    backgroundcolor=\color{gray!5},
+    backgroundcolor=\color{upbcode},
     basicstyle=\small\ttfamily\linespread{1}\selectfont,
     breaklines=true,
     columns=fullflexible,
@@ -275,3 +278,31 @@
     literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
              {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1 {ß}{{\ss}}1
 }
+% Same space above and below a listing: the next paragraph adds \parskip,
+% so subtract it below (\parskip is 0pt inside listings, hence set here)
+\AtBeginDocument{%
+    \edef\upbcn@tempa{\noexpand\lstset{aboveskip=\the\medskipamount,
+        belowskip=\the\glueexpr\medskipamount-\parskip\relax}}%
+    \upbcn@tempa}
+
+% Inline code (\verb, \lstinline): code background, fixed bar height
+\RequirePackage{etoolbox}
+\newsavebox{\upbcn@codebox}
+\newcommand{\upbcn@codestart}{%
+    \setbox\upbcn@codebox\hbox\bgroup
+    \aftergroup\upbcn@codeput\aftergroup\egroup}
+\newcommand{\upbcn@codeput}{%
+    \hbox{%
+        \rlap{\color{upbcode}\vrule height 0.8em depth 0.25em
+            width \dimexpr\wd\upbcn@codebox+0.3em\relax}%
+        \kern0.15em\box\upbcn@codebox\kern0.15em}}
+\patchcmd{\verb}{\bgroup}{\bgroup\upbcn@codestart}{}
+    {\ClassWarning{upb-cn-student}{No background for \string\verb}}
+% \lstinline: box opened outside, closed after its group
+\newif\ifupbcn@inline
+\let\upbcn@lstinline\lstinline
+\renewcommand{\lstinline}{%
+    \leavevmode\setbox\upbcn@codebox\hbox\bgroup
+    \aftergroup\upbcn@codeput\upbcn@inlinetrue\upbcn@lstinline}
+\lst@AddToHook{TextStyle}{%
+    \ifupbcn@inline\upbcn@inlinefalse\aftergroup\egroup\fi}
