@@ -33,6 +33,8 @@
     \LoadClass[a4paper,twoside,11pt]{report}
 \fi
 \raggedbottom
+% With \raggedbottom, footnotes would follow right after the text on short
+% pages; keep them at the bottom of the page (loaded before hyperref)
 \RequirePackage[bottom]{footmisc}
 
 \ifupbcn@thesis
@@ -50,10 +52,10 @@
 % ---------------------------------------------------------------------------
 
 \RequirePackage[
-    a4paper,
-    margin=2cm,
-    headheight=14pt,
-    includeheadfoot
+  a4paper,
+  margin=2cm,
+  headheight=14pt,
+  includeheadfoot
 ]{geometry}
 
 \RequirePackage[T1]{fontenc}
@@ -151,7 +153,12 @@
 % ---------------------------------------------------------------------------
 % Title
 % ---------------------------------------------------------------------------
+% titling provides \thetitle, \theauthor, and \thedate, used e.g. on the
+% thesis title and copyright pages; load it before \maketitle is redefined
 \RequirePackage{titling}
+% The inline title is about twice the body size (\huge, 20.7pt at 11pt) and
+% clearly above the section headings (\Large); the author line follows in
+% \large, all in the sans-serif heading font
 \renewcommand{\maketitle}{%
     \par
     \begingroup
@@ -160,6 +167,7 @@
         \vspace{10pt}%
         {\large\@author\par}%
     \endgroup
+    % Little space here: a following \section adds its own space above
     \vspace{6pt}%
 }
 
@@ -167,6 +175,9 @@
 % Paragraph and line spacing
 % ---------------------------------------------------------------------------
 \setlength{\parindent}{0pt}
+% Paragraphs that cannot be broken without overfull lines (e.g., with long
+% \verb or \texttt items, or in a wider font) may stretch their interword
+% spaces a little further; paragraphs that already fit are not affected
 \setlength{\emergencystretch}{1.5em}
 \linespread{1.1}
 \setlength{\parskip}{5pt plus 2pt minus 2pt}
@@ -175,6 +186,7 @@
 % ---------------------------------------------------------------------------
 % Sectioning
 % ---------------------------------------------------------------------------
+% Keep pages inserted by \cleardoublepage empty
 \renewcommand{\cleardoublepage}{%
     \if@twoside
         \ifodd\c@page\else
@@ -196,12 +208,15 @@
 {\huge\flushright\color{upb}}
 \titlespacing*{\chapter}{0pt}{0pt}{40pt}
 
+% Headings step down from \Large (14.4pt at 11pt) over \large to the body
+% size, never below it, with more space above a heading than below it so
+% that it binds to its text; \parskip is added below each heading
 \setcounter{secnumdepth}{3}
 \renewcommand{\section}{%
     \@startsection{section}{1}{0pt}{3ex plus 1ex minus .2ex}%
     {1ex plus .2ex}{\sffamily\Large\bfseries}%
 }
-
+% Sections are numbered without a chapter prefix outside a thesis
 \ifupbcn@thesis\else
     \renewcommand{\thesection}{\arabic{section}}
 \fi
@@ -229,10 +244,10 @@
 
 \RequirePackage{tcolorbox}
 \newtcolorbox{notebox}[1][]{
-    sharp corners,
-    colback=gray!5!white,
-    boxrule=0.5pt,
-    #1
+  sharp corners,
+  colback=gray!5!white,
+  boxrule=0.5pt,
+  #1
 }
 
 \RequirePackage[labelsep=colon,font=normal,labelfont=bf]{caption}
@@ -255,6 +270,8 @@
     identifierstyle=\color{black},
     commentstyle=\color{gray}\itshape,
     escapeinside={(*@}{@*)},
+    % listings reads its input byte by byte; map the German umlauts so they
+    % may appear in code, e.g., in comments or LaTeX examples
     literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
-        {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1 {ß}{{\ss}}1
+             {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1 {ß}{{\ss}}1
 }
