@@ -9,22 +9,23 @@ all: seminar thesis thesis-proposal
 
 seminar: report review
 
-report:
+# Every build first copies the class from the repository root (`make class`)
+report: class
 	cd seminar && $(LATEXMK) report.tex
 
-review:
+review: class
 	cd seminar && $(LATEXMK) review.tex
 
-thesis:
+thesis: class
 	cd thesis && $(LATEXMK) thesis.tex
 
-thesis-proposal:
+thesis-proposal: class
 	cd thesis-proposal && $(LATEXMK) thesis-proposal.tex
 
 # The class is maintained in upb-cn.cls at the repository root; this copies it
 # into every template folder, so each folder compiles on its own
 class:
-	for dir in $(CLASS_DIRS); do cp upb-cn.cls $$dir/; done
+	@for dir in $(CLASS_DIRS); do cp upb-cn.cls $$dir/; done
 
 clean:
 	cd seminar && latexmk -C -bibtex report.tex review.tex

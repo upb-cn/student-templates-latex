@@ -11,7 +11,6 @@ Currently, the following templates are provided:
 
 ```
 student-templates-latex/
-├── upb-cn.cls              # Document class (maintained here, see below)
 ├── seminar/
 │   ├── report.tex          # Seminar report template
 │   ├── review.tex          # Seminar peer review template
@@ -40,7 +39,7 @@ student-templates-latex/
         └── conclusion.tex
 ```
 
-Each template folder is self-contained: it holds its own copy of the document class (`upb-cn.cls`) and the logo (`upb-logo.pdf`). You can therefore copy or upload a single folder (e.g., to [Overleaf](https://www.overleaf.com)) and compile it on its own. Do not modify the class in the template folders: it is maintained in `upb-cn.cls` at the repository root, and `make class` copies it into every template folder.
+Each template folder is self-contained: it holds its own copy of the document class (`upb-cn.cls`) and the logo (`upb-logo.pdf`). You can therefore copy or upload a single folder (e.g., to [Overleaf](https://www.overleaf.com)) and compile it on its own. Please do not modify `upb-cn.cls`.
 
 ## How to Use the Templates
 
@@ -67,7 +66,6 @@ A `Makefile` is provided for convenience. You need `latexmk` installed (included
 | `make thesis-proposal` | Compile the thesis proposal |
 | `make thesis` | Compile the thesis |
 | `make all` | Compile all documents |
-| `make class` | Copy `upb-cn.cls` from the repository root into every template folder (after changing the class) |
 | `make clean` | Remove all generated files |
 
 ## Template Details

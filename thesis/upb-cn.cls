@@ -4,16 +4,12 @@
 % ---------------------------------------------------------------------------
 % Class options
 % ---------------------------------------------------------------------------
-% Font: times (default), source, roboto, or lmodern
-\newif\ifupbcn@source
-\newif\ifupbcn@roboto
+% Font: times (default) or lmodern
 \newif\ifupbcn@times
 \newif\ifupbcn@fontsizeprovided
 \upbcn@timestrue
-\DeclareOption{source}{\upbcn@sourcetrue\upbcn@robotofalse\upbcn@timesfalse}
-\DeclareOption{roboto}{\upbcn@sourcefalse\upbcn@robototrue\upbcn@timesfalse}
-\DeclareOption{times}{\upbcn@sourcefalse\upbcn@robotofalse\upbcn@timestrue}
-\DeclareOption{lmodern}{\upbcn@sourcefalse\upbcn@robotofalse\upbcn@timesfalse}
+\DeclareOption{times}{\upbcn@timestrue}
+\DeclareOption{lmodern}{\upbcn@timesfalse}
 
 % Font size: default to 11pt unless explicitly set in \documentclass
 \DeclareOption{10pt}{\PassOptionsToClass{10pt}{report}\upbcn@fontsizeprovidedtrue}
@@ -65,36 +61,13 @@
 \RequirePackage[T1]{fontenc}
 \RequirePackage{amsmath}
 \RequirePackage{amssymb}
-\ifupbcn@source
-    % Source Serif, Source Sans, and Source Code Pro for the text; math takes
-    % its letters and digits from Source Serif (mathastext) and the remaining
-    % symbols from newtxmath, whose weight matches Source Serif
-    \RequirePackage{newtxmath}
-    \RequirePackage{sourceserifpro}
-    \RequirePackage{sourcesanspro}
-    \RequirePackage{sourcecodepro}
-    \RequirePackage[italic]{mathastext}
-\else\ifupbcn@roboto
-    % Roboto throughout, sans-serif: body text in Roboto Light (the light
-    % option makes it the normal weight), bold and thus the headings in
-    % Roboto Bold, and code in Roboto Mono; math takes its letters and
-    % digits from Roboto Light (mathastext) and the remaining symbols from
-    % newtxmath
-    \RequirePackage{newtxmath}
-    % The serif family is Roboto too (set before loading roboto, which
-    % switches to the light weight while loading), so that nothing falls back
-    % to a serif font, which has no light weight
-    \renewcommand{\rmdefault}{Roboto-LF}
-    \RequirePackage[sfdefault,light]{roboto}
-    \RequirePackage[scaled=0.95]{roboto-mono}
-    \RequirePackage[italic]{mathastext}
-\else\ifupbcn@times
+\ifupbcn@times
     \RequirePackage{newtxtext}
     \renewcommand{\ttdefault}{lmtt}
     \RequirePackage{newtxmath}
 \else
     \RequirePackage{lmodern}
-\fi\fi\fi
+\fi
 
 % ---------------------------------------------------------------------------
 % Language
