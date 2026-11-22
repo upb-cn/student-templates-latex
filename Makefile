@@ -1,6 +1,9 @@
 LATEXMK = latexmk -pdf -interaction=nonstopmode -halt-on-error
 
-.PHONY: all seminar report review thesis thesis-proposal clean
+# Template folders with their own copy of the class (see `make class`)
+CLASS_DIRS = seminar thesis thesis-proposal
+
+.PHONY: all seminar report review thesis thesis-proposal class clean
 
 all: seminar thesis thesis-proposal
 
@@ -17,6 +20,11 @@ thesis:
 
 thesis-proposal:
 	cd thesis-proposal && $(LATEXMK) thesis-proposal.tex
+
+# The class is maintained in upb-cn.cls at the repository root; this copies it
+# into every template folder, so each folder compiles on its own
+class:
+	for dir in $(CLASS_DIRS); do cp upb-cn.cls $$dir/; done
 
 clean:
 	cd seminar && latexmk -C -bibtex report.tex review.tex
